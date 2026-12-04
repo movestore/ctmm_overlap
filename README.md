@@ -5,7 +5,7 @@ MoveApps
 GitHub repository: https://github.com/movestore/ctmm_overlap
 
 ## Description
-Calculate the pairwise overlap (i.e., similarity) between the aKDE home ranges
+Calculate the pairwise overlap (i.e., similarity) between the AKDE home ranges
 of a set of tracked animals, with confidence intervals.
 
 ## Documentation
@@ -16,7 +16,7 @@ The overlap estimates range from 0 (the home ranges share no area) to 1
 interval.
 
 This App is part of a ctmm Workflow. You must run the *Autocorrelated
-Kernel Density Estimate (aKDE)* App before this one, as its output is
+Kernel Density Estimate (AKDE)* App before this one, as its output is
 necessary to calculate the overlap.
 
 See the ctmm documentation of [`overlap()`][1] for more details on the method.
@@ -30,21 +30,22 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram* App to evaluate whether this property holds for your data.
+the *Variogram* and *Color Locations By Time Related Variables* Apps 
+to evaluate whether this property holds for your data.
 
 The input must contain at least 2 animals.
 
 ### Input type
 `ctmm ud with data`: a list with three elements, as produced by the
-*Autocorrelated Kernel Density Estimate (aKDE)* App:
+*Autocorrelated Kernel Density Estimate (AKDE)* App:
 
 1. `model`: a list containing the selected `ctmm` model for each animal.
-2. `uds`: a list containing the aKDE utilization distribution (UD, an object
+2. `uds`: a list containing the AKDE utilization distribution (UD, an object
    of class `UD`) for each animal.
 3. `data`: the tracking data (an object of type `telemetry.list`).
 
 ### Output type
-`ctmm ud with data`: the input, unchanged.
+`ctmm ud with data`: same as input data
 
 ### Artefacts
 `overlap_summary_matrix.csv`: a table of the overlap estimates, with one row
@@ -87,9 +88,9 @@ the input contains fewer than 2, the App stops with an error.
 wide confidence intervals, which can span the full range from 0 to 1.
 
 ### Technical details
-The overlap is calculated with [`ctmm::overlap()`][1] on the aKDE UDs. The
+The overlap is calculated with [`ctmm::overlap()`][1] on the AKDE UDs. The
 UDs must be estimated together so that they share the same grid, which the
-*aKDE* App does.
+*AKDE* App does.
 
 Home range overlap estimation with ctmm is described in Winner, K., Noonan,
 M. J., Fleming, C. H., Olson, K. A., Mueller, T., Sheldon, D., & Calabrese,
@@ -102,7 +103,7 @@ P. M. (2022). Statistical inference for the utilization distribution overlap
 index (UDOI). *Methods in Ecology and Evolution*, 13(5), 1082–1092.
 https://doi.org/10.1111/2041-210X.13813
 
-The aKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
+The AKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
 Olson, K. A., Leimgruber, P., & Calabrese, J. M. (2015). Rigorous home range
 estimation with movement data: A new autocorrelated kernel density estimator.
 *Ecology*, 96(5), 1182–1188. https://doi.org/10.1890/14-2010.1
