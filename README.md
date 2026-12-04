@@ -30,7 +30,7 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram*  and *Color Locations By Time Related Variables* Apps 
+the *Variogram* and *Color Locations By Time Related Variables* Apps 
 to evaluate whether this property holds for your data.
 
 The input must contain at least 2 animals.
